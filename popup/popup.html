@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Kotoba Quest</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header>
+    <div>
+      <h1>言葉 Quest</h1>
+      <p class="sub">Hover Japanese to decode it word by word</p>
+    </div>
+    <label class="switch" title="Alt+J">
+      <input type="checkbox" id="enabled">
+      <span></span>
+    </label>
+  </header>
+
+  <section class="stats">
+    <div><b id="xp">0</b><span>XP</span></div>
+    <div><b id="acc">–</b><span>accuracy</span></div>
+    <div><b id="best">0</b><span>best streak</span></div>
+    <div><b id="known">0</b><span>words known</span></div>
+    <div><b id="seen">0</b><span>words seen</span></div>
+    <div><b id="sentences">0</b><span>sentences</span></div>
+  </section>
+
+  <details>
+    <summary>Settings</summary>
+    <div class="settings">
+      <label>Activate on
+        <select id="hoverKey">
+          <option value="none">hover</option>
+          <option value="shift">Shift + hover</option>
+        </select>
+      </label>
+      <label>Write above words
+        <select id="annotate">
+          <option value="meaning">English meaning</option>
+          <option value="reading">Reading (furigana)</option>
+          <option value="both">Reading · meaning</option>
+        </select>
+      </label>
+      <label>A word is "known" after
+        <span><input type="number" id="knownAfter" min="1" max="20"> correct</span>
+      </label>
+      <label class="check"><input type="checkbox" id="quizKnown"> Keep quizzing known words</label>
+      <label class="check"><input type="checkbox" id="autoAdvance"> Auto-advance after a correct answer</label>
+      <label class="check"><input type="checkbox" id="fullTranslate"> Offer full-sentence translation at the end</label>
+    </div>
+  </details>
+
+  <section>
+    <h2>Recent words</h2>
+    <ul id="vocab"></ul>
+  </section>
+
+  <footer>
+    <button id="reset">Reset progress</button>
+    <button id="clear">Clear dictionary cache</button>
+  </footer>
+  <script src="popup.js"></script>
+</body>
+</html>

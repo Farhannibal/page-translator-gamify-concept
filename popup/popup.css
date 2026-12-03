@@ -1,0 +1,43 @@
+body {
+  width: 340px; margin: 0; font: 13px/1.4 system-ui, -apple-system, "Segoe UI", "Yu Gothic UI", sans-serif;
+  color: #1d1b26; background: #fbfaff;
+}
+header {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 12px 14px; color: #fff; background: linear-gradient(90deg, #5b3fd6, #8e4fe0);
+}
+h1 { margin: 0; font-size: 18px; }
+.sub { margin: 0; opacity: .85; font-size: 11.5px; }
+h2 { font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: #8a80b0; margin: 12px 14px 6px; }
+
+.switch { position: relative; width: 42px; height: 24px; flex: none; }
+.switch input { opacity: 0; width: 0; height: 0; }
+.switch span { position: absolute; inset: 0; background: rgba(255,255,255,.3); border-radius: 999px; cursor: pointer; transition: .2s; }
+.switch span::before { content: ""; position: absolute; width: 18px; height: 18px; left: 3px; top: 3px; background: #fff; border-radius: 50%; transition: .2s; }
+.switch input:checked + span { background: #43a047; }
+.switch input:checked + span::before { transform: translateX(18px); }
+
+.stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; padding: 12px 14px 0; }
+.stats div { background: #fff; border: 1px solid #ece8f7; border-radius: 10px; padding: 6px; text-align: center; }
+.stats b { display: block; font-size: 18px; color: #5b3fd6; }
+.stats span { font-size: 10.5px; color: #777; }
+
+details { margin: 12px 14px 0; background: #fff; border: 1px solid #ece8f7; border-radius: 10px; padding: 6px 10px; }
+summary { cursor: pointer; font-weight: 600; }
+.settings { display: grid; gap: 8px; padding: 8px 0 4px; }
+.settings label { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.settings label.check { justify-content: flex-start; }
+.settings input[type=number] { width: 44px; }
+
+#vocab { list-style: none; margin: 0; padding: 0 14px; max-height: 210px; overflow: auto; }
+#vocab li { display: flex; align-items: baseline; gap: 8px; padding: 5px 0; border-bottom: 1px solid #f0eef7; }
+#vocab .w { font-size: 15px; font-weight: 600; }
+#vocab .r { color: #888; font-size: 11px; }
+#vocab .g { flex: 1; color: #444; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#vocab .c { font-size: 11px; color: #888; white-space: nowrap; }
+#vocab .k { font-size: 10px; background: #e8f5e9; color: #2e7d32; border-radius: 999px; padding: 0 6px; }
+#vocab .empty { color: #888; justify-content: center; border: 0; padding: 10px 0; }
+
+footer { display: flex; gap: 8px; padding: 12px 14px; }
+footer button { flex: 1; background: #fff; border: 1px solid #ddd8ee; border-radius: 8px; padding: 6px; cursor: pointer; color: #555; }
+footer button:hover { background: #f5f2ff; }

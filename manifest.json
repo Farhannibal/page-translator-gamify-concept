@@ -1,0 +1,38 @@
+{
+  "manifest_version": 3,
+  "name": "Kotoba Quest – Hover Japanese Quiz",
+  "short_name": "Kotoba Quest",
+  "version": "0.1.0",
+  "description": "Hover Japanese text to decode it word by word as a multiple-choice quiz. The page translates as you learn.",
+  "permissions": ["storage", "unlimitedStorage"],
+  "host_permissions": [
+    "https://jisho.org/*",
+    "https://translate.googleapis.com/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": [
+        "content/grammar.js",
+        "content/deinflect.js",
+        "content/pools.js",
+        "content/content.js"
+      ],
+      "css": ["content/content.css"],
+      "run_at": "document_idle"
+    }
+  ],
+  "action": {
+    "default_popup": "popup/popup.html",
+    "default_title": "Kotoba Quest"
+  },
+  "commands": {
+    "toggle-enabled": {
+      "suggested_key": { "default": "Alt+J" },
+      "description": "Turn hover quizzes on/off"
+    }
+  }
+}

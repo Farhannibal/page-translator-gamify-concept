@@ -1,0 +1,28 @@
+/* Styles applied to the host page's text. The quiz card lives in a shadow root. */
+.jq-seg { border-radius: 2px; transition: background-color .15s; }
+.jq-seg.jq-pending {
+  background: rgba(255, 202, 40, .22);
+  border-bottom: 2px dotted #f9a825;
+  cursor: help;
+}
+.jq-seg.jq-active {
+  background: rgba(124, 77, 255, .18) !important;
+  outline: 2px solid #7c4dff;
+  outline-offset: 1px;
+}
+.jq-seg ruby { ruby-position: over; ruby-align: center; }
+.jq-seg rt {
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif !important;
+  font-size: max(9px, .48em) !important;
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: 0;
+  white-space: nowrap;
+  user-select: none;
+  text-transform: none;
+}
+.jq-seg.jq-correct rt  { color: #2e7d32; }
+.jq-seg.jq-wrong rt    { color: #c62828; }
+.jq-seg.jq-known rt    { color: #546e7a; }
+.jq-seg.jq-revealed rt { color: #8d6e63; }
+.jq-seg.jq-grammar rt  { font-variant: small-caps; }
